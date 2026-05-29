@@ -162,6 +162,12 @@ ul {
     position: fixed;
     top:0;
     left:3%;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.title.title-hidden {
+    opacity: 0;
+    transform: translateY(-20px);
 }
 
 #cicilogo{
@@ -478,9 +484,14 @@ body.preview-dark #projects {
         left: 50%;
         transform: translateX(-50%);
         text-align: center;
-        white-space: nowrap;
+        max-width: 94vw;
     }
-    
+
+    .title.title-hidden {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+
 
     #cicilogo {
         display: none;
@@ -507,18 +518,29 @@ body.preview-dark #projects {
 
     #portfolio-grid {
         grid-template-columns: 1fr;
+        grid-template-areas:
+            "p1"
+            "p2"
+            "p5"
+            "p3"
+            "p4";
         padding: 0 20px;
         margin-top: 100px;
     }
 
     #portfolio-grid svg {
-        width: 90%;
-        max-width: 35vw;
+        max-height: 24vh;
+        max-width: 55vw;
+        width: auto;
         height: auto;
     }
 
     #project1, #project2, #project3, #project4, #project5 {
         transform: none;
+    }
+
+    #project5 {
+        justify-self: center;
     }
 
     #portfolio-grid > div:nth-child(odd) {
@@ -556,7 +578,7 @@ body.preview-dark #projects {
     }
 }
 
-@media screen and (max-width: 430px) {
+@media screen and (max-width: 300px) {
     #icon svg {
         height: 50px;
     }
@@ -574,8 +596,9 @@ body.preview-dark #projects {
     }
 
     #portfolio-grid svg {
-        width: 100%;
-        max-width: 45vw;
+        max-height: 22vh;
+        max-width: 60vw;
+        width: auto;
     }
 
     .project-grid {

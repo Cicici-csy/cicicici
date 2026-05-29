@@ -11,11 +11,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@100;300;400;700;900&family=Cormorant+Garamond:wght@300..700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
     <style>
-    .title{
-    position: fixed;
-    top:0;
-    left:3%;
+    .title {
     transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .title.title-hidden {
+    opacity: 0;
+    transform: translateY(-20px);
   }
       .exploration-wrapper {
         max-width: 1100px;

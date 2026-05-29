@@ -28,6 +28,8 @@
  
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
+    html { overflow-x: hidden; }
+
     body {
   background: var(--cream);
   color: var(--text);
@@ -402,63 +404,71 @@
       padding: 32px;
       backdrop-filter: blur(4px);
     }
-    .ia-tree {
+    .ia-root-row {
       display: flex;
-      gap: 0;
-      align-items: flex-start;
-    }
-    .ia-root {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-right: 24px;
-      border-right: 2px solid var(--green-pale);
-      margin-right: 24px;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
     }
     .ia-root-label {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 600;
       color: var(--green);
-      writing-mode: horizontal-tb;
-      padding: 8px 12px;
+      padding: 7px 18px;
       background: var(--green-pale);
       border-radius: 8px;
+      white-space: nowrap;
     }
-    .ia-branches {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .ia-connector {
       flex: 1;
+      height: 1px;
+      background: var(--border);
     }
-    .ia-branch {
-      display: flex;
-      align-items: center;
+    .ia-cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
       gap: 12px;
     }
-    .ia-branch-label {
+    .ia-card {
+      background: rgba(255,255,255,0.5);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 12px;
+    }
+    .ia-card-header {
       font-family: 'Courier Prime', monospace;
       font-size: 11px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       color: var(--brown);
       text-transform: uppercase;
-      min-width: 80px;
       background: var(--cream-dark);
-      padding: 4px 10px;
+      padding: 4px 0;
       border-radius: 5px;
+      margin-bottom: 10px;
+      text-align: center;
     }
-    .ia-leaves {
+    .ia-card-items {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 5px;
     }
-    .ia-leaf {
+    .ia-item {
       font-size: 11px;
       color: var(--text-muted);
       background: rgba(122,182,72,0.08);
       border: 1px solid var(--border);
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 4px;
+      display: block;
+      text-align: center;
+    }
+    @media (max-width: 900px) {
+      .ia-cards { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .ia-cards { grid-template-columns: repeat(2, 1fr); }
+      .ia-container { padding: 20px 16px; }
     }
  
     /* ── INTERFACE SECTION ── */
@@ -495,11 +505,18 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
  
     @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero { grid-template-columns: minmax(0, 1fr); min-height: auto; }
+      .hero-left, .hero-right { min-width: 0; }
       .research-grid, .persona-grid { grid-template-columns: 1fr; }
       .solutions-grid { grid-template-columns: 1fr; }
       .interface-img-grid { grid-template-columns: 1fr 1fr; }
       .pain-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 430px) {
+      .wrapper { margin-left: 12px; margin-right: 12px; }
+      .hero { padding: 70px 4vw 36px; gap: 24px; }
+      section { padding: 48px 4vw; }
     }
   </style>
   </head>
@@ -725,53 +742,52 @@
     </div>
  
     <div class="ia-container reveal">
-      <div class="ia-tree">
-        <div class="ia-root">
-          <div class="ia-root-label">Greenify</div>
+      <div class="ia-root-row">
+        <div class="ia-root-label">Greenify</div>
+        <div class="ia-connector"></div>
+      </div>
+      <div class="ia-cards">
+        <div class="ia-card">
+          <div class="ia-card-header">HOME</div>
+          <div class="ia-card-items">
+            <span class="ia-item">Search &amp; Scan</span>
+            <span class="ia-item">Eco Credits Balance</span>
+            <span class="ia-item">Top Picks</span>
+            <span class="ia-item">Promotions</span>
+          </div>
         </div>
-        <div class="ia-branches">
-          <div class="ia-branch">
-            <div class="ia-branch-label">HOME</div>
-            <div class="ia-leaves">
-              <span class="ia-leaf">Search &amp; Scan</span>
-              <span class="ia-leaf">Eco Credits Balance</span>
-              <span class="ia-leaf">Top Picks</span>
-              <span class="ia-leaf">Promotions</span>
-            </div>
+        <div class="ia-card">
+          <div class="ia-card-header">SHOP</div>
+          <div class="ia-card-items">
+            <span class="ia-item">Category</span>
+            <span class="ia-item">Products</span>
+            <span class="ia-item">Product Details</span>
+            <span class="ia-item">Add to Cart</span>
           </div>
-          <div class="ia-branch">
-            <div class="ia-branch-label">SHOP</div>
-            <div class="ia-leaves">
-              <span class="ia-leaf">Category</span>
-              <span class="ia-leaf">Products</span>
-              <span class="ia-leaf">Product Details</span>
-              <span class="ia-leaf">Add to Cart</span>
-            </div>
+        </div>
+        <div class="ia-card">
+          <div class="ia-card-header">CART</div>
+          <div class="ia-card-items">
+            <span class="ia-item">Shopping Bag</span>
+            <span class="ia-item">Buy Now</span>
+            <span class="ia-item">Checkout</span>
           </div>
-          <div class="ia-branch">
-            <div class="ia-branch-label">CART</div>
-            <div class="ia-leaves">
-              <span class="ia-leaf">Shopping Bag</span>
-              <span class="ia-leaf">Buy Now</span>
-              <span class="ia-leaf">Checkout</span>
-            </div>
+        </div>
+        <div class="ia-card">
+          <div class="ia-card-header">AI</div>
+          <div class="ia-card-items">
+            <span class="ia-item">Chatbot</span>
+            <span class="ia-item">Add Items to Cart</span>
           </div>
-          <div class="ia-branch">
-            <div class="ia-branch-label">AI</div>
-            <div class="ia-leaves">
-              <span class="ia-leaf">Chatbot</span>
-              <span class="ia-leaf">Add Items to Cart</span>
-            </div>
-          </div>
-          <div class="ia-branch">
-            <div class="ia-branch-label">ACCOUNT</div>
-            <div class="ia-leaves">
-              <span class="ia-leaf">Member Rewards</span>
-              <span class="ia-leaf">Ranking</span>
-              <span class="ia-leaf">Purchase History</span>
-              <span class="ia-leaf">Wallet</span>
-              <span class="ia-leaf">Sign Out</span>
-            </div>
+        </div>
+        <div class="ia-card">
+          <div class="ia-card-header">ACCOUNT</div>
+          <div class="ia-card-items">
+            <span class="ia-item">Member Rewards</span>
+            <span class="ia-item">Ranking</span>
+            <span class="ia-item">Purchase History</span>
+            <span class="ia-item">Wallet</span>
+            <span class="ia-item">Sign Out</span>
           </div>
         </div>
       </div>

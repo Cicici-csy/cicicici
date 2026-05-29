@@ -24,6 +24,8 @@
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
+    html { overflow-x: hidden; }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -685,11 +687,18 @@
     }
 
     @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; min-height: auto; padding: 60px 6vw; }
+      .hero { grid-template-columns: minmax(0, 1fr); min-height: auto; padding: 60px 6vw; }
+      .hero-left, .hero-right { min-width: 0; }
       .phone-stack { display: none; }
+      .hero-phones-img { width: 100%; max-width: 100%; height: auto; display: block; }
       .research-grid, .solutions-grid, .interface-grid { grid-template-columns: 1fr; }
       .insight-grid { grid-template-columns: 1fr 1fr; }
       .workout-states { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 430px) {
+      .hero { padding: 70px 5vw 36px; gap: 24px; }
+      section { padding: 48px 5vw; }
     }
 
   </style>
