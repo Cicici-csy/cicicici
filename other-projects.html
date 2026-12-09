@@ -107,6 +107,10 @@
       .ratio-vd   { aspect-ratio: 136 / 170; }
       .ratio-film { aspect-ratio: 830 / 300; }
       .ratio-game { aspect-ratio: 406 / 300; }
+      .ratio-photo { aspect-ratio: 3 / 2; }
+      .ratio-video { aspect-ratio: 16 / 9; margin-bottom: 14px; }
+      .card-split p { margin: 0 0 14px 0; }
+      .card-split .img-placeholder iframe { width: 100%; height: 100%; border: 0; display: block; }
 
       /* ── LINK ── */
       .card-link {
@@ -155,7 +159,7 @@
               </svg>
               <h3>3D建模与渲染 3D Exploration</h3>
             </div>
-            <p>基于 Blender 的形态、光影与材质探索</p>
+            <p>基于 Blender 的形态、光影与材质探索<br>Exploring form, light, and materials in Blender</p>
             <div class="img-grid img-grid-3col">
               <div class="img-placeholder ratio-3d"><img src="image/3d-1.png" alt="3D work 1"></div>
               <div class="img-placeholder ratio-3d"><img src="image/3d-2.png" alt="3D work 2"></div>
@@ -164,7 +168,7 @@
               <div class="img-placeholder ratio-3d"><img src="image/3d-5.png" alt="3D work 5"></div>
               <div class="img-placeholder ratio-3d"><img src="image/3d-6.png" alt="3D work 6"></div>
             </div>
-            <a class="card-link" href="https://www.instagram.com/cicic_iciciart/?hl=en" target="_blank">查看项目</a>
+            <a class="card-link" href="https://www.instagram.com/cicic_iciciart/?hl=en" target="_blank">查看项目 View project</a>
           </div>
 
           <!-- ── SECTION 2: VISUAL DESIGN ── -->
@@ -175,7 +179,7 @@
               </svg>
               <h3>视觉设计 Visual Design</h3>
             </div>
-            <p>科大讯飞实习期间的品牌传播视觉设计</p>
+            <p>科大讯飞实习期间的品牌传播视觉设计<br>Brand communication visuals designed during my iFlytek internship</p>
             <div class="img-grid img-grid-5col">
               <div class="img-placeholder ratio-vd"><img src="image/vd-1.png" alt="Visual design 1"></div>
               <div class="img-placeholder ratio-vd"><img src="image/vd-2.png" alt="Visual design 2"></div>
@@ -198,12 +202,14 @@
               </svg>
               <h3>AIGC视觉电影 I Think My Mom is a Robot</h3>
             </div>
-            <p>AI生成的中式赛博朋克叙事与视觉探索</p>
+            <p>AI生成的中式赛博朋克叙事与视觉探索<br>AI-generated Chinese cyberpunk storytelling and visual exploration</p>
             <div>
               <div class="img-placeholder ratio-film"><img src="image/film.png" alt="AI film 1"></div>
                         <p style= "margin-left:0";>
             <br>视觉风格：中式赛博朋克 · 电影感光影 <br>· 低饱和色彩 · 情绪氛围 · 霓虹对比  
-            <br>工作流：ChatGPT → Midjourney → Photoshop <br>→ Runway / Hailuo AI → Editing   </p>
+            <br>工作流：ChatGPT → Midjourney → Photoshop <br>→ Runway / Hailuo AI → Editing
+            <br><br>Visual style: Chinese cyberpunk · cinematic lighting · muted colors · mood · neon contrast
+            <br>Workflow: ChatGPT → Midjourney → Photoshop → Runway / Hailuo AI → Editing </p>
             </div>
           </div>
 
@@ -215,7 +221,7 @@
               </svg>
               <h3>手势交互游戏 Interactive Web Game</h3>
             </div>
-            <p>手势捕捉数字鱼的实时互动体验</p>
+            <p>手势捕捉数字鱼的实时互动体验<br>A real-time interactive experience where gestures catch digital fish</p>
 <div class="img-grid img-grid-2col">
   <div class="img-placeholder ratio-game">
     <img src="image/game-1.png" alt="Game screenshot 1">
@@ -233,8 +239,65 @@
 </div>
             <p style= "margin-left:0";><br>交互方式 ：手势识别 · 实时反馈 · 沉浸式操作 
             <br>技术实现 ：Hand Tracking（ml5.js） · p5.js · JS · HTML/CSS
-            <br>以身体动作替代点击操作，增强参与感与趣味性 </p>
+            <br>以身体动作替代点击操作，增强参与感与趣味性
+            <br><br>Interaction: hand gesture recognition · real-time feedback · immersive control
+            <br>Tech: Hand Tracking (ml5.js) · p5.js · JS · HTML/CSS
+            <br>Body movement replaces clicking, making the experience more engaging and playful </p>
 
+          </div>
+
+          <!-- ── SECTION 5: Message in the Blue ── -->
+          <div class="section-card">
+            <div class="section-header">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 51" fill="none">
+                <path d="M19 4.5 C19 2.5 31 2.5 31 4.5 L31 10 C31 12 34 13 36 15 C38 17 38.5 19 38.5 22 L38.5 43 C38.5 46.5 36 48.5 32.5 48.5 L17.5 48.5 C14 48.5 11.5 46.5 11.5 43 L11.5 22 C11.5 19 12 17 14 15 C16 13 19 12 19 10 Z" stroke="black" stroke-miterlimit="10" stroke-linejoin="round"/>
+                <path d="M17 24 C17 22.5 18 21.5 19.5 21.5 L30.5 21.5 C32 21.5 33 22.5 33 24 L33 39 C33 40.5 32 41.5 30.5 41.5 L19.5 41.5 C18 41.5 17 40.5 17 39 Z" stroke="black" stroke-miterlimit="10" stroke-linejoin="round"/>
+              </svg>
+              <h3>蓝晒漂流瓶相册 Message in the Blue</h3>
+            </div>
+            <p>一本写给自己的、漂流瓶里的信</p>
+            <div class="img-grid img-grid-2col">
+              <div class="img-placeholder ratio-photo"><img src="image/xphoto1-web.jpg" alt="Cyanotype pages sealed in a bottle-shaped acrylic cover, bound with metal rings" loading="lazy"></div>
+              <div class="img-placeholder ratio-photo"><img src="image/xphoto4-web.jpg" alt="Side view of the book with a cyanotype of a tree and the binder rings" loading="lazy"></div>
+              <div class="img-placeholder ratio-photo"><img src="image/xphoto5-web.jpg" alt="Fanned-out bottle-shaped pages around the binder rings" loading="lazy"></div>
+              <div class="img-placeholder ratio-photo"><img src="image/xphoto6-web.jpg" alt="Close-up of the bottle-shaped acrylic pages stacked together" loading="lazy"></div>
+            </div>
+            <p style="margin-left:0;"><br>材质与工艺：Cyanotype 蓝晒 · 激光切割亚克力 · UV 树脂封层 · 金属活页环装订
+            <br>内容：日常物件的蓝晒 · 胶片旅行照片转印蓝晒
+            <br><br>A photo book for myself, imagined as a letter in a drifting bottle, carried across time and space. Through the use of cyanotype prints and bottle-shaped acrylic structures, this book collects and preserves fragments of my daily life and travel memories—drifting pieces of my identity that are continuously reassembled through movement, distance, and reflection. </p>
+            <a class="card-link" href="https://docs.google.com/presentation/d/1taxV_nd1VSWrqORYA3M0Oqq_3TXtSPlF/edit?usp=sharing" target="_blank" rel="noopener">查看完整展示 Slides</a>
+          </div>
+
+          <!-- ── SECTION 6: Fading Memories ── -->
+          <div class="section-card">
+            <div class="section-header">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 51" fill="none">
+                <rect x="6" y="9" width="38" height="33" rx="3" stroke="black" stroke-miterlimit="10"/>
+                <path d="M12 17 H38 M12 25 H32 M12 33 H24" stroke="black" stroke-miterlimit="10" stroke-linecap="round"/>
+                <circle cx="37" cy="33" r="3.5" stroke="black" stroke-miterlimit="10"/>
+              </svg>
+              <h3>互动投影装置 Fading Memories</h3>
+            </div>
+            <p>记忆如胶片般被捕捉、冲洗、扭曲，最终在观众的存在与声音中褪去</p>
+            <div class="card-split">
+              <div class="img-placeholder ratio-video">
+                <iframe
+                  src="https://www.youtube.com/embed/UCOL1k2MGow"
+                  title="Fading Memories – installation video"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div>
+                <p>交互方式：摄像头捕捉轮廓 · 麦克风声音驱动 · 水盘投影
+                <br>技术实现：MadMapper 投影映射 · AI 与视频剪辑 · 双投影仪
+                <br>灵感来源：传统暗房 · 胶片摄影 · 蓝晒 </p>
+                <p>An interactive darkroom-like installation where memories behave like film—captured, washed, distorted, and ultimately faded by the viewer’s own presence and voice.</p>
+                <p>A webcam turns the viewer’s silhouette into an emerging film image on the table, while a microphone turns sound into ripples and blur on the wall projection. Film photographs become “living” frames, and projection mapped onto a real water tray recreates the feeling of film being washed.</p>
+                <a class="card-link" href="https://docs.google.com/presentation/d/1qnNPUnl59rgMUXV3V2JFxkinj09hegp26LanxmGGDsM/edit?usp=sharing" target="_blank" rel="noopener">查看完整展示 Slides</a>
+              </div>
+            </div>
           </div>
 
         </div>
